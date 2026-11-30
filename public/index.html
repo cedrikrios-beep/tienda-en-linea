@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda en Línea</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Tienda en Línea</h1>
+  <nav id="tabs">
+    <button data-tab="pedidos" class="active">Pedidos</button>
+    <button data-tab="nuevo">Nuevo pedido</button>
+    <button data-tab="clientes">Clientes</button>
+    <button data-tab="inventario">Inventario</button>
+    <button data-tab="reportes">Reporte de ventas</button>
+    <button data-tab="bitacora">Bitácora</button>
+  </nav>
+</header>
+<div id="msg" role="status"></div>
+<main>
+
+<section id="pedidos">
+  <h2>Pedidos</h2>
+  <div class="barra">
+    <label>Estado
+      <select id="f-estado">
+        <option value="">Todos</option><option>pendiente</option><option>pagado</option><option>enviado</option><option>cancelado</option>
+      </select>
+    </label>
+    <span class="espacio"></span>
+    <button id="p-ant" class="sec">&laquo; Anterior</button>
+    <span id="p-info"></span>
+    <button id="p-sig" class="sec">Siguiente &raquo;</button>
+  </div>
+  <table id="t-pedidos"><thead><tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Clasificación</th><th>Estado</th><th class="num">Total</th><th></th></tr></thead><tbody></tbody></table>
+  <div id="detalle" class="panel" hidden>
+    <h3 id="d-titulo"></h3>
+    <table id="t-detalle"><thead><tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Precio unitario</th><th class="num">Subtotal</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+    <div class="barra" id="d-acciones">
+      <select id="d-producto"></select>
+      <input id="d-cantidad" type="number" min="1" value="1" style="width:5rem">
+      <button id="d-agregar">Agregar producto</button>
+      <span class="espacio"></span>
+      <button id="d-cancelar" class="peligro">Cancelar pedido</button>
+    </div>
+  </div>
+</section>
+
+<section id="nuevo" hidden>
+  <h2>Nuevo pedido</h2>
+  <p class="nota">Se guarda en una sola transacción: si algún producto no tiene stock suficiente, no se crea el pedido ni se descuenta nada.</p>
+  <div class="panel">
+    <label>Cliente <select id="n-cliente"></select></label>
+    <div id="n-items"></div>
+    <div class="barra">
+      <button id="n-mas" class="sec">+ Agregar otro producto</button>
+      <span class="espacio"></span>
+      <button id="n-guardar">Crear pedido</button>
+    </div>
+  </div>
+</section>
+
+<section id="clientes" hidden>
+  <h2>Clientes</h2>
+  <p class="nota">Nombre completo con <code>fn_nombre_completo</code> y clasificación con <code>fn_clasificacion_cliente</code> (Nuevo: 0-2 pedidos, Frecuente: 3-9, VIP: 10 o más, sin contar cancelados).</p>
+  <table id="t-clientes"><thead><tr><th>#</th><th>Nombre completo</th><th>Correo</th><th>Ciudad</th><th class="num">Pedidos</th><th>Clasificación</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="inventario" hidden>
+  <h2>Inventario</h2>
+  <div class="barra">
+    <input id="i-q" placeholder="Buscar por nombre...">
+    <select id="i-nivel"><option value="">Todos los niveles</option><option>Disponible</option><option>Bajo</option><option>Agotado</option></select>
+  </div>
+  <table id="t-inv"><thead><tr><th>#</th><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Stock</th><th>Nivel</th><th></th></tr></thead><tbody></tbody></table>
+  <details class="panel"><summary>Registrar producto nuevo</summary>
+    <form id="form-prod" class="grid">
+      <label>Nombre <input name="nombre" required></label>
+      <label>Descripción <input name="descripcion"></label>
+      <label>Precio <input name="precio" type="number" step="0.01" min="0.01" required></label>
+      <label>Stock <input name="stock" type="number" min="0" value="0" required></label>
+      <label>Categoría <select name="id_categoria" id="pr-cat"></select></label>
+      <button>Guardar</button>
+    </form>
+  </details>
+</section>
+
+<section id="reportes" hidden>
+  <h2>Reporte de ventas</h2>
+  <div class="barra">
+    <label>Desde <input type="date" id="r-ini" value="2026-11-01"></label>
+    <label>Hasta <input type="date" id="r-fin" value="2026-11-30"></label>
+    <button id="r-go">Consultar</button>
+  </div>
+  <h3>Ventas por categoría en el rango (<code>sp_reporte_ventas</code>)</h3>
+  <table id="t-rep"><thead><tr><th>Categoría</th><th class="num">Pedidos</th><th class="num">Unidades</th><th class="num">Ingresos</th></tr></thead><tbody></tbody></table>
+  <h3>Acumulado histórico por categoría (<code>vista_ventas_por_categoria</code>)</h3>
+  <table id="t-cat"><thead><tr><th>Categoría</th><th class="num">Unidades vendidas</th><th class="num">Ingresos</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="bitacora" hidden>
+  <h2>Bitácora de auditoría</h2>
+  <table id="t-bit"><thead><tr><th>#</th><th>Tabla</th><th>Registro</th><th>Acción</th><th>Usuario BD</th><th>Fecha y hora</th><th>Valor anterior</th><th>Valor nuevo</th></tr></thead><tbody></tbody></table>
+</section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

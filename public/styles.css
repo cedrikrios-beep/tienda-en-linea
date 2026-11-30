@@ -1,0 +1,34 @@
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#667085;--ac:#1f5fbf;--bd:#d9dde5;--rojo:#b42318;--verde:#067647}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:.8rem 1.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+h1{font-size:1.2rem;margin:0}
+h2{margin-top:0}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav button{background:none;color:var(--mut);border:0;border-bottom:2px solid transparent;border-radius:0;padding:.4rem .7rem}
+nav button.active{color:var(--ac);border-color:var(--ac)}
+main{max-width:1050px;margin:1rem auto;padding:0 1rem}
+button{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:.45rem .8rem;cursor:pointer;font:inherit}
+button.sec{background:#e8ecf3;color:var(--tx)}
+button.peligro{background:var(--rojo)}
+button:disabled{opacity:.5;cursor:default}
+input,select{font:inherit;padding:.4rem;border:1px solid var(--bd);border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:.6rem 0}
+th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--bd);font-size:.92rem}
+th{background:#eef1f6;font-weight:600}
+.num{text-align:right}
+.barra{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.espacio{flex:1}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:1rem;margin:1rem 0}
+.nota{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;align-items:end;margin-top:.8rem}
+.grid label{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem}
+.item{display:flex;gap:.6rem;margin:.6rem 0;flex-wrap:wrap}
+.tag{display:inline-block;padding:.1rem .5rem;border-radius:99px;font-size:.8rem;background:#e8ecf3}
+.tag.pagado,.tag.Disponible,.tag.VIP{background:#d1fadf;color:var(--verde)}
+.tag.cancelado,.tag.Agotado{background:#fee4e2;color:var(--rojo)}
+.tag.pendiente,.tag.Bajo,.tag.Frecuente{background:#fef0c7;color:#93370d}
+.tag.enviado{background:#d1e9ff;color:#175cd3}
+#msg{position:fixed;top:.8rem;right:.8rem;max-width:380px;padding:.7rem 1rem;border-radius:8px;display:none;z-index:9;box-shadow:0 4px 14px #0003}
+#msg.ok{display:block;background:#d1fadf;color:var(--verde)}
+#msg.err{display:block;background:#fee4e2;color:var(--rojo)}
